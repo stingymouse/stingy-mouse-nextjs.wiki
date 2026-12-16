@@ -1,1 +1,1 @@
-See [Preview Deployments](Preview-Deployments) for Cloudflare preview links, deployed commits, and GitHub Actions runs.
+See [Deployments](Deployments) for the latest production deployment and PR previews, including deployed commits and GitHub Actions runs.

@@ -1,0 +1,17 @@
+## Production
+
+Latest successful production deployment from GitHub Actions.
+
+| Site | Deployed commit | Actions run | Deployed at (UTC) |
+| --- | --- | --- | --- |
+| [stingymouse.com](https://stingymouse.com) | [0455a22](https://github.com/stingymouse/stingy-mouse-nextjs/commit/0455a22c35b2615b849b006fdbdd78c69463a063) | [View run](https://github.com/stingymouse/stingy-mouse-nextjs/actions/runs/49733675046) | 2026-12-16T06:27:18Z |
+
+## PR previews
+
+One row per pull request. GitHub Actions updates this list after each successful preview deployment.
+During the workflow update, newer previews may appear in [Preview Deployments](Preview-Deployments).
+
+| Pull request | Preview | Deployed commit | Actions run |
+| --- | --- | --- | --- |
+| [#40](https://github.com/stingymouse/stingy-mouse-nextjs/pull/40) | [Staging](https://pr-40.staging.stingymouse.com) · [workers.dev](https://pr-40-stingy-mouse-nextjs.jingcai86.workers.dev) | [e231670](https://github.com/stingymouse/stingy-mouse-nextjs/commit/e231670fd4889e829181eae8dc43f6a78624a87c) | [View run](https://github.com/stingymouse/stingy-mouse-nextjs/actions/runs/49735830779) |
+| [#39](https://github.com/stingymouse/stingy-mouse-nextjs/pull/39) | [Staging](https://pr-39.staging.stingymouse.com) · [workers.dev](https://pr-39-stingy-mouse-nextjs.jingcai86.workers.dev) | [0455a22](https://github.com/stingymouse/stingy-mouse-nextjs/commit/0455a22c35b2615b849b006fdbdd78c69463a063) | [View run](https://github.com/stingymouse/stingy-mouse-nextjs/actions/runs/49732790035) |
