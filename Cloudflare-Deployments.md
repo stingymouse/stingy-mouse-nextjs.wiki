@@ -16,6 +16,21 @@ This guide covers the `stingy-mouse-nextjs` Worker. Use [Deployments](Deployment
 
 Production is a manual release of the selected `master` commit. The workflow builds the Worker and runs `wrangler deploy --keep-vars`. Successful runs also update the production entry in [Deployments](Deployments) once the workflow change in [PR #43](https://github.com/stingymouse/stingy-mouse-nextjs/pull/43) is live. [GitHub manual workflow instructions](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
 
+## Preview version bumps
+
+[PR #49](https://github.com/stingymouse/stingy-mouse-nextjs/pull/49) introduces automatic versioning. Once it merges, a PR gets a patch bump by default. To request a minor or major bump, generate a changeset and commit it with the PR.
+
+```sh
+npm run changeset -- minor "Add saved searches"
+npm run changeset -- major "Remove the legacy search route"
+```
+
+The command creates a uniquely named file in `.changeset/`. The description is optional. The workflow reads only changesets added by that PR. If the PR adds several, the highest bump wins. Rerunning a preview reuses its assigned version. Manual production builds use the latest existing version for the `master` commit they check out.
+
+### Changesets and a shared changelog
+
+A single `CHANGELOG.md` could also carry version declarations, but parallel PRs can conflict when they both insert an entry in the same section. With changesets, each PR adds a separate file, so its version declaration can merge independently. Those files can later be collected into one readable changelog.
+
 ## What the workflow retries
 
 | Retry | What it handles | Example |
