@@ -6,7 +6,9 @@ Latest successful production deployment from GitHub Actions.
 
 | Site | Deployed commit | Actions run | Deployed at (UTC) |
 | --- | --- | --- | --- |
-| [stingymouse.com](https://stingymouse.com) | [0455a22](https://github.com/stingymouse/stingy-mouse-nextjs/commit/0455a22c35b2615b849b006fdbdd78c69463a063) | [View run](https://github.com/stingymouse/stingy-mouse-nextjs/actions/runs/49733675046) | 2026-12-16T06:27:18Z |
+| [stingymouse.com](https://stingymouse.com) · [workers.dev](https://stingy-mouse-nextjs.jingcai86.workers.dev) | [0455a22](https://github.com/stingymouse/stingy-mouse-nextjs/commit/0455a22c35b2615b849b006fdbdd78c69463a063) | [View run](https://github.com/stingymouse/stingy-mouse-nextjs/actions/runs/49733675046) | 2026-12-16T06:27:18Z |
+
+The production `workers.dev` address returned HTTP 404 with Cloudflare error `1042` when checked on December 16, 2026. [Cloudflare error reference](https://developers.cloudflare.com/workers/observability/errors/#error-pages-generated-by-workers)
 
 ## PR previews
 
