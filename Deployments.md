@@ -2,17 +2,17 @@ For deployment steps and troubleshooting, see [Cloudflare Deployments](Cloudflar
 
 ## Production
 
-Latest successful production deployment from GitHub Actions.
+Latest successful production deployment. Run **Cloudflare Production** manually from `master` to deploy the version committed there. [Cloudflare Production workflow](https://github.com/stingymouse/stingy-mouse-nextjs/actions/workflows/deploy-cloudflare-production.yml)
 
 | Site | Deployed commit | Actions run | Deployed at (UTC) |
 | --- | --- | --- | --- |
 | [stingymouse.com](https://stingymouse.com) · [workers.dev](https://stingy-mouse-nextjs.jingcai86.workers.dev) | [0455a22](https://github.com/stingymouse/stingy-mouse-nextjs/commit/0455a22c35b2615b849b006fdbdd78c69463a063) | [View run](https://github.com/stingymouse/stingy-mouse-nextjs/actions/runs/49733675046) | 2026-12-16T06:27:18Z |
 
-The production `workers.dev` address returned HTTP 404 with Cloudflare error `1042` when checked on December 16, 2026. [Cloudflare error reference](https://developers.cloudflare.com/workers/observability/errors/#error-pages-generated-by-workers)
+The production `workers.dev` address returned HTTP 404 with Cloudflare error `1042` when checked on December 17, 2026. [Cloudflare error reference](https://developers.cloudflare.com/workers/observability/errors/#error-pages-generated-by-workers)
 
 ## PR previews
 
-One row per pull request. GitHub Actions updates this list after each successful preview deployment.
+GitHub Actions deploys a separate preview after each PR merges into `master`, then updates this list and posts the links in the PR. Rows with an artifact link let you inspect the preview build.
 
 | Pull request | Preview | Deployed commit | Actions run |
 | --- | --- | --- | --- |

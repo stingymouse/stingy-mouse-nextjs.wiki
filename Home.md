@@ -1,2 +1,2 @@
 - [Deployments](Deployments) lists the latest production deployment and PR previews, with links to deployed commits and Actions runs.
-- [Cloudflare Deployments](Cloudflare-Deployments) explains how to deploy, find previews, and troubleshoot GitHub Actions.
+- [Cloudflare Deployments](Cloudflare-Deployments) explains PR version labels, automatic previews, manual production deployments, and how to troubleshoot GitHub Actions.

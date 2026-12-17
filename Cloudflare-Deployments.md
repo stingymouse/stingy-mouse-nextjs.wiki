@@ -1,35 +1,32 @@
-This guide covers the `stingy-mouse-nextjs` Worker. Use [Deployments](Deployments) to find the production release and PR previews. Open the Worker in **Cloudflare → Workers & Pages → stingy-mouse-nextjs** to inspect its settings and deployments.
+Open the Worker in **Cloudflare → Workers & Pages → stingy-mouse-nextjs** to inspect its settings and deployment history. The deployment log on this wiki lists the latest successful production deployment and individual PR previews. [Deployments](Deployments)
 
 ## Preview a merged PR
 
-1. Merge the PR into `master`. The [Cloudflare Preview workflow](https://github.com/stingymouse/stingy-mouse-nextjs/actions/workflows/deploy-cloudflare-preview.yml) starts on the resulting push and matches the commit to the merged PR.
-2. GitHub Actions builds the Worker with `npm run cf-build` and publishes it with Wrangler as `pr-<number>`.
-3. Open the run summary for the preview links. The staging and `workers.dev` addresses for a PR serve the same preview. Rerunning that PR's preview updates those addresses. Each new PR gets a separate preview under the same Worker. [Cloudflare Preview URLs](https://developers.cloudflare.com/workers/previews/#urls)
+1. Choose the version bump using the PR labels below, then merge into `master`. The Cloudflare Preview workflow starts automatically and matches the merge commit to its PR. [Cloudflare Preview workflow](https://github.com/stingymouse/stingy-mouse-nextjs/actions/workflows/deploy-cloudflare-preview.yml)
+2. The workflow commits the version bump to `package.json` and `package-lock.json` on `master`. It builds the PR's merge commit with that assigned version and deploys a Cloudflare preview named `pr-<number>`.
+3. Find the deployed version and preview links in the Actions run summary and on the Deployments page. After the wiki update succeeds, the workflow also posts the preview links in a PR comment. [Deployments](Deployments)
 
-[PR #43](https://github.com/stingymouse/stingy-mouse-nextjs/pull/43) switches automatic updates to [Deployments](Deployments) and adds a comment with the preview URLs and limits after the Wiki update succeeds. Until it merges, automated preview entries go to [Preview Deployments](Preview-Deployments).
+Each merged PR gets its own preview. Its staging and `workers.dev` addresses point to the same preview, and rerunning the deployment updates those addresses. The Actions run also keeps a build artifact for inspection. [Cloudflare Preview URLs](https://developers.cloudflare.com/workers/previews/#urls)
 
 ## Deploy to production
 
-1. Open [Cloudflare Production in GitHub Actions](https://github.com/stingymouse/stingy-mouse-nextjs/actions/workflows/deploy-cloudflare-production.yml).
-2. Select **Run workflow**, choose `master`, and select **Run workflow** again.
-3. Check the **Deploy to Cloudflare** step and the deployed commit in the run summary. Open [stingymouse.com](https://stingymouse.com) to check the release.
+1. Open **Actions → Cloudflare Production**. [Cloudflare Production workflow](https://github.com/stingymouse/stingy-mouse-nextjs/actions/workflows/deploy-cloudflare-production.yml)
+2. Select **Run workflow**, choose `master`, and select **Run workflow** again. The branch is the only selection. [GitHub manual workflow instructions](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
+3. Check the **Deploy to Cloudflare** step and the version and commit in the run summary. A successful run updates the production row on the Deployments page. [stingymouse.com](https://stingymouse.com) · [Deployments](Deployments)
 
-Production is a manual release of the selected `master` commit. The workflow builds the Worker and runs `wrangler deploy --keep-vars`. Successful runs also update the production entry in [Deployments](Deployments) once the workflow change in [PR #43](https://github.com/stingymouse/stingy-mouse-nextjs/pull/43) is live. [GitHub manual workflow instructions](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
+The workflow checks out the current `master` when the deploy job starts, builds with the version already committed in `package.json`, and deploys using `wrangler deploy --keep-vars`. To deploy immediately after a merge with its assigned version, wait for the preview workflow's version step to finish before starting production.
 
 ## Preview version bumps
 
-[PR #49](https://github.com/stingymouse/stingy-mouse-nextjs/pull/49) introduces automatic versioning. Once it merges, a PR gets a patch bump by default. To request a minor or major bump, generate a changeset and commit it with the PR.
+Apply the label before merging. If both labels are present, `version:major` takes precedence.
 
-```sh
-npm run changeset -- minor "Add saved searches"
-npm run changeset -- major "Remove the legacy search route"
-```
+| PR label | Bump | Example from `1.2.3` |
+| --- | --- | --- |
+| Neither version label | Patch | `1.2.4` |
+| `version:minor` | Minor | `1.3.0` |
+| `version:major` | Major | `2.0.0` |
 
-The command creates a uniquely named file in `.changeset/`. The description is optional. The workflow reads only changesets added by that PR. If the PR adds several, the highest bump wins. Rerunning a preview reuses its assigned version. Manual production builds use the latest existing version for the `master` commit they check out.
-
-### Changesets and a shared changelog
-
-A single `CHANGELOG.md` could also carry version declarations, but parallel PRs can conflict when they both insert an entry in the same section. With changesets, each PR adds a separate file, so its version declaration can merge independently. Those files can later be collected into one readable changelog.
+The committed package files store the version. The version commit records the PR number and merge SHA so a rerun reuses the same version. It includes `[skip ci]` to avoid duplicate push checks.
 
 ## What the workflow retries
 
@@ -54,8 +51,9 @@ Open **Settings → Secrets and variables → Actions** in the frontend reposito
 | --- | --- |
 | `CLOUDFLARE_API_TOKEN` | Repository secret. Give it Workers Editor access to the deployment Worker. Route or custom-domain changes also require Workers Routes Write for the affected zone. |
 | `CLOUDFLARE_ACCOUNT_ID` | Repository variable. The workflow also accepts it as a secret and gives the variable precedence. |
-| `NEXT_PUBLIC_BACKEND_ORIGIN` | Repository variable. For production, use a backend URL reachable from visitors' browsers. |
-| `NEXT_PUBLIC_FIREBASE_*` | Repository variables. Production requires the API key, auth domain, project ID, and app ID. |
+| `GH_TOKEN` | Repository secret. The preview workflow uses it to push version commits. It needs Contents write access and permission to bypass the `master` ruleset. |
+| `NEXT_PUBLIC_BACKEND_ORIGIN` | Repository variable used by both workflows. Use a backend URL reachable from visitors' browsers. |
+| `NEXT_PUBLIC_FIREBASE_*` | Repository variables used by both workflows. Builds require the API key, auth domain, project ID, and app ID. |
 
 [Cloudflare GitHub Actions setup](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/) · [Cloudflare Workers permissions](https://developers.cloudflare.com/workers/authorization/workers/)
 
