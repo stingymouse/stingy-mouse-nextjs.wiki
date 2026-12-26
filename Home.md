@@ -1,3 +1,7 @@
+<p>
+  <img src="https://raw.githubusercontent.com/stingymouse/.github/main/assets/logo.svg" alt="StingyMouse Logo" width="72" height="72" />
+</p>
+
 # StingyMouse Wiki
 
 Welcome to the public documentation wiki for **StingyMouse** ([stingymouse.com](https://stingymouse.com)).
